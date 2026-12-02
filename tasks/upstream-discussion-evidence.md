@@ -424,6 +424,18 @@ short-lived processes that were not ours and had exited; 36 cores. Settings rest
   #57103 comments himself.
 - No automatic activity watch (set up and removed on Philip's request); check the issue by hand.
 
+### Upstream state (checked 2026-12-01)
+- #68079: no comments or reactions; only traffic is through #52113.
+- #52113: Philip commented 11-17 and 11-26 (asked `kv.retain` to carry an expected return
+  time). hyeongyun0916 (#38514, GPU-tier priority retention) agreed, plans to run this
+  repo's workload on #38514 comparing request-time priority with expected return time, and
+  proposes expected return time as a follow-up tied to #59708 (`SET_PRIORITY`).
+  liteboy-bit opened #71179 (CPU retained and hint-free gauges).
+- #69888 (orozery, 11-25, no link to #68079): CPU-tier `cpu.retain`/`release`/`invalidate`
+  leases, one retained class, retained chunks still evictable. Work item 2 merged as
+  #70151 on 12-01. Not covered there: expected-return ranking, partial holds, demotion of
+  done, ephemeral and compacted KV.
+
 ### Audit: every mechanism and its proof
 | Mechanism | Workload trigger | Proof (counter or check) |
 |---|---|---|
