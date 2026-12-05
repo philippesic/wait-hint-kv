@@ -435,6 +435,17 @@ short-lived processes that were not ours and had exited; 36 cores. Settings rest
   leases, one retained class, retained chunks still evictable. Work item 2 merged as
   #70151 on 12-01. Not covered there: expected-return ranking, partial holds, demotion of
   done, ephemeral and compacted KV.
+- 2026-12-05: #71179 revised after bsharma173860-oss's review, CI green, awaiting
+  orozery's approval; bsharma offers to run it on an A100 offload setup. No other activity.
+- Missed prior art: CacheScout (arXiv 2608.14624, v1 2026-07-16, v2 2026-11-30; UCSC and
+  UChicago/LMCache authors). A runtime layer on vLLM's connector and cache hooks learns
+  each agent's return probability and expected return time online (semi-Markov), evicts
+  blocks no live agent can reuse first, ranks the rest by return rate on GPU and CPU, and
+  prefetches. It predates #68079, which does not cite it. Expected-return ranking and
+  dead-context demotion are therefore not novel; our distinct parts are the client
+  advice interface, the bounded CPU-tier hold that yields before store failure, and
+  no prefetch or approximate reuse. Its Fig. 2 also finds agent-return knowledge helps
+  only in small caches, matching our pool-size dependence.
 
 ### Audit: every mechanism and its proof
 | Mechanism | Workload trigger | Proof (counter or check) |
