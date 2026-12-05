@@ -446,6 +446,11 @@ short-lived processes that were not ours and had exited; 36 cores. Settings rest
   advice interface, the bounded CPU-tier hold that yields before store failure, and
   no prefetch or approximate reuse. Its Fig. 2 also finds agent-return knowledge helps
   only in small caches, matching our pool-size dependence.
+- 2026-12-05, Philip posted on #69888 (issuecomment-7441291451): points to #68079, asks for
+  an optional `expected_return_s` on `cpu.retain` to order retained chunks, reports that
+  #71189's lease invalidate drops keys other live leases retain (checked in its diff:
+  `_invalidate` ignores `lease_cnt`), and offers to port our policy onto the lease API.
+  A yes makes the port real work; it needs Philip's GPU budget decision.
 
 ### Audit: every mechanism and its proof
 | Mechanism | Workload trigger | Proof (counter or check) |
