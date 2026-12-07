@@ -451,6 +451,15 @@ short-lived processes that were not ours and had exited; 36 cores. Settings rest
   #71189's lease invalidate drops keys other live leases retain (checked in its diff:
   `_invalidate` ignores `lease_cnt`), and offers to port our policy onto the lease API.
   A yes makes the port real work; it needs Philip's GPU budget decision.
+- 2026-12-06: sssqqeer fixed #71189 to skip keys another live lease retains; orozery is
+  reviewing #71189 (style and metrics points only) and has not answered the
+  `expected_return_s` ask. #71179 merged 12-03.
+- 2026-12-06, hyeongyun0916 on #52113: ran our oracle advice on #38514's GPU tier (MI250,
+  Hermes-3 8B, seeds 33001-33003, pools 115k/57.6k/29k/18k tokens). Recompute on hinting
+  returns: LRU 12.1/23.7/31.7%, wait-derived priority 0/11.2/25.0%, expected return
+  0/11.1/24.4% (57.6k/29k/18k). Gap 0.1-0.6 points, seeds split at 29k; he sees no case
+  for a separate field on the GPU tier and asks us to run the same comparison on ours.
+  Branch: moreh-dev/vllm:kv-retain-return-time. Priority contract is now #59714.
 
 ### Audit: every mechanism and its proof
 | Mechanism | Workload trigger | Proof (counter or check) |
