@@ -461,6 +461,37 @@ short-lived processes that were not ours and had exited; 36 cores. Settings rest
   for a separate field on the GPU tier and asks us to run the same comparison on ours.
   Branch: moreh-dev/vllm:kv-retain-return-time. Priority contract is now #59714.
 
+### Ranking test on a rented 2080 Ti (pre-registered 2026-12-06, before data)
+Philip, 2026-12-06: rent on vast.ai, soft $1 cap, free rein. Campaign `discussion-rental`.
+- Question: on the CPU tier, does the order in which held sessions lose protection
+  matter, and does a per-hold remaining time to return beat a priority fixed from the
+  wait (what #38514/#59714 can express)? Answers hyeongyun0916 and the #69888 ask.
+- Finding before data: the candidate sends one median per wait type, so its CPU holds
+  all carry 135 s and its "expected return" ranking was keep-oldest until overdue. Only
+  oracle information separates holds, so all arms use oracle information.
+- Arms (oracle information, GPU-aware, LRU base, differ only in `_rank`):
+  `oracle-gpu-lru` (remaining), `oracle-gpu-priority-lru` (fixed from wait),
+  `oracle-gpu-age-lru` (oldest finish first, upstream's retained class).
+- Setting: 2 GiB pool, long mix, 9 sessions, seeds 33001-33005 (same schedules as the
+  native sweep). At 3 GiB three of five native seeds lost no protection, so ranking
+  could not matter there; at 2 GiB every native seed lost 3.7-12.3% of eligible tokens
+  to lost protection.
+- Decision-changing results, on opt-in recompute, mean over 5 paired seeds: age minus
+  remaining >= 2 points with the same sign in >= 4 seeds means ordering matters;
+  priority minus remaining >= 2 points (>= 4 seeds) means the expected-return field
+  earns its place over a priority. Anything smaller is "no material difference".
+- Ceiling: native 2 GiB oracle-gpu 7.9% against LRU 12.1%, so even a ranking as bad as
+  no hold adds at most about 4 points; the 2-point bar is reachable but not certain.
+- Pilot: admission (byte-identical restore; GPU KV tokens compared with native 55,296),
+  then seed 33003 (most lost protection) with all three arms; mechanism counters
+  `hold_displaced` and `lost_protection_evictions` must be nonzero and arms must differ
+  in displacement decisions.
+- Early gate after seeds 33003 and 33001 (6 cells, about 1.7 GPU-h): stop if both
+  differences are under 1 point on both seeds; otherwise run all 5 seeds.
+- Kill: failed or timed-out cells twice, GPU KV tokens different from admission,
+  resource stops from host swap, or spend above $1.50.
+- Cost: 16 cells at about 0.3 h plus about 1 h setup, about $0.85 at $0.136/h.
+
 ### Audit: every mechanism and its proof
 | Mechanism | Workload trigger | Proof (counter or check) |
 |---|---|---|

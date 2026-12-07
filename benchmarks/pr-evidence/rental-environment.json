@@ -1,0 +1,9 @@
+{
+  "schema": "pr-screen-host-environment-v1",
+  "vm_swappiness": 60,
+  "original_vm_swappiness": 60,
+  "host": "vast.ai instance 64534396 on offer 63622379 (Maryland), RTX 2080 Ti 11 GB, driver 595.112.07, Ubuntu 24.04 container, 125 GB host RAM, 85 GiB container limit, PCIe about 12 GB/s",
+  "authorization": "Philip approved renting on 2026-12-06 with a soft $1 cap; the container cannot change vm.swappiness, so the host's 60 is recorded instead of 0",
+  "scope": "discussion-rental campaign only; never pool with native or WSL runs",
+  "unchanged_gates": ["available host RAM at least 2 GiB", "no new host swap-out or owned process swap"]
+}

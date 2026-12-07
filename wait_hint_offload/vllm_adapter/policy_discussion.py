@@ -43,6 +43,7 @@ class DiscussionHold(WaitHoldPolicy):
     uncapped = False
     gpu_horizon_ms = 0
     keep_oldest = False
+    ranking = "remaining"
 
     def __init__(self, cache_capacity: int):
         super().__init__(cache_capacity)
@@ -63,7 +64,13 @@ class DiscussionHold(WaitHoldPolicy):
             return math.inf
         if plan.arrived_ns is not None:
             return -math.inf
-        if plan.expected_ns is not None and now < plan.expected_ns:
+        if plan.expected_ns is not None and self.ranking == "priority":
+            return float(plan.expected_ns - plan.finished_ns)
+        if (
+            plan.expected_ns is not None
+            and self.ranking == "remaining"
+            and now < plan.expected_ns
+        ):
             return float(plan.expected_ns - now)
         age = float(now - plan.finished_ns)
         return -age if self.keep_oldest else age
@@ -548,6 +555,20 @@ AdvisedGpuLRU = _variant(
 )
 AdvisedGpuARC = _variant(
     "AdvisedGpuARC", arc.ARCCachePolicy, accepts_advice=True, gpu_horizon_ms=60_000
+)
+AdvisedGpuPriorityLRU = _variant(
+    "AdvisedGpuPriorityLRU",
+    lru.LRUCachePolicy,
+    accepts_advice=True,
+    gpu_horizon_ms=60_000,
+    ranking="priority",
+)
+AdvisedGpuAgeLRU = _variant(
+    "AdvisedGpuAgeLRU",
+    lru.LRUCachePolicy,
+    accepts_advice=True,
+    gpu_horizon_ms=60_000,
+    ranking="age",
 )
 AutoHold300OldLRU = _variant(
     "AutoHold300OldLRU", lru.LRUCachePolicy, automatic_ms=300_000, keep_oldest=True

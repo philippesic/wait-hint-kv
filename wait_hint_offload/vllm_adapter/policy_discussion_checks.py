@@ -13,8 +13,10 @@ from wait_hint_offload.vllm_adapter.policy_checks import (
     request_fixture,
 )
 from wait_hint_offload.vllm_adapter.policy_discussion import (
+    AdvisedGpuAgeLRU,
     AdvisedGpuARC,
     AdvisedGpuLRU,
+    AdvisedGpuPriorityLRU,
     AdvisedHoldARC,
     AdvisedHoldLRU,
     AdvisedUncappedLRU,
@@ -318,6 +320,46 @@ def _gpu_aware(name: str) -> dict[str, Any]:
     }
 
 
+def _ranking_modes() -> dict[str, Any]:
+    survivors = {}
+    for name in ("AdvisedGpuLRU", "AdvisedGpuPriorityLRU", "AdvisedGpuAgeLRU"):
+        harness = Harness(name)
+        harness.finish("a", hashes("a", 4))
+        harness.advise("a", "return", expected=200_000, expiry=240_000)
+        harness.advance(100)
+        harness.finish("b", hashes("b", 4))
+        harness.advise("b", "return", expected=120_000, expiry=240_000)
+        harness.advance(10)
+        harness.finish("c", hashes("c", 4))
+        harness.advise("c", "return", expected=130_000, expiry=240_000)
+        survivors[name] = harness.leases()
+        harness.native.reset_cache()
+    assert survivors["AdvisedGpuLRU"] == {"a", "b"}
+    assert survivors["AdvisedGpuPriorityLRU"] == {"b", "c"}
+    assert survivors["AdvisedGpuAgeLRU"] == {"b", "c"}
+    order = {}
+    for name in ("AdvisedGpuPriorityLRU", "AdvisedGpuAgeLRU"):
+        harness = Harness(name)
+        harness.finish("a", hashes("a", 2))
+        harness.advise("a", "return", expected=120_000, expiry=240_000)
+        harness.advance(100)
+        harness.finish("b", hashes("b", 2))
+        harness.advise("b", "return", expected=200_000, expiry=240_000)
+        now = harness.now[0]
+        rank = {
+            owner: harness.policy._rank(f'["fixture","{owner}","i"]', now)
+            for owner in ("a", "b")
+        }
+        order[name] = max(rank, key=lambda owner: rank[owner])
+        harness.native.reset_cache()
+    assert order == {"AdvisedGpuPriorityLRU": "b", "AdvisedGpuAgeLRU": "a"}
+    return {
+        "remaining_displaces_most_remaining_time": True,
+        "priority_displaces_longest_total_wait": True,
+        "age_displaces_oldest_finish": True,
+    }
+
+
 def _keep_oldest(name: str) -> dict[str, Any]:
     harness = Harness(name)
     policy = harness.policy
@@ -357,6 +399,8 @@ def _classes() -> dict[str, Any]:
             AdvisedUncappedLRU,
             AdvisedGpuLRU,
             AdvisedGpuARC,
+            AdvisedGpuPriorityLRU,
+            AdvisedGpuAgeLRU,
             AutoHold300OldLRU,
             AutoHold300OldARC,
         )
@@ -390,6 +434,7 @@ def observe_discussion_policy() -> dict[str, Any]:
             f"gpu_aware-{base}": _gpu_aware(f"AdvisedGpu{base}")
             for base in ("LRU", "ARC")
         },
+        "ranking_modes": _ranking_modes(),
         **{
             f"keep_oldest-{base}": _keep_oldest(f"AutoHold300Old{base}")
             for base in ("LRU", "ARC")

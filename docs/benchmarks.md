@@ -673,6 +673,17 @@ candidate on the bases that pass.
   protected. `auto300old-*` (`AutoHold300Old*`) holds every finish for 300 s and keeps
   the oldest holds. `--wait-mix long` (instant 35%, tool 25%, long 40%) is the authored
   long-heavy mix.
+- Ranking variants change only which hold loses protection first (displacement, yield
+  and re-admission order). `oracle-gpu-lru` uses the remaining time to the expected
+  return (age once overdue); `oracle-gpu-priority-lru` (`AdvisedGpuPriorityLRU`) a
+  priority fixed from the expected wait at advice time, like #38514's request-time
+  priority; `oracle-gpu-age-lru` (`AdvisedGpuAgeLRU`) evicts the oldest finish first, like
+  upstream's single retained class under LRU. The candidate sends one median per wait
+  type, so its CPU holds (long waits only) all carry 135 s and its expected-return
+  ranking reduces to keep-oldest until overdue.
+- Campaign `discussion-rental` runs the same agent-mix jobs on a rented 2080 Ti
+  (caps: admission 900 s, decision 21,600 s) with its host recorded in
+  `benchmarks/pr-evidence/rental-environment.json`; never pool it with native runs.
 - `pr-agent-report --metrics DIR --out FILE` summarizes each cell (token-weighted
   recompute for opt-in returns overall, per wait type and long-wait halves; non-hinting
   returns; TTFT per cohort; queue share of TTFT; failures; advice outcomes; policy

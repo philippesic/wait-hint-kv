@@ -31,6 +31,8 @@ DISCUSSION_ARMS = (
     "cand-gpu-arc",
     "auto300old-lru",
     "auto300old-arc",
+    "oracle-gpu-priority-lru",
+    "oracle-gpu-age-lru",
 )
 ALL_ARMS = (*ARMS, "A6", "A7", "A6s", "A9s", *DISCUSSION_ARMS)
 POST_RESPONSE_ARMS = frozenset({"A3p", "A4p", "A7", "A9s", *DISCUSSION_ARMS})

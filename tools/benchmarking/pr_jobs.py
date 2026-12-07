@@ -44,11 +44,16 @@ MODEL_REVISIONS = {
     "Q7": "b25037543e9394b818fdfca67ab2a00ecc7dd641",
 }
 NATIVE_CAMPAIGN = "discussion-native"
+AGENT_CAMPAIGNS = {
+    NATIVE_CAMPAIGN: "native-environment.json",
+    "discussion-rental": "rental-environment.json",
+}
 AGENT_MODEL_LENGTH = MAX_CONTEXT_TOKENS
 CAMPAIGN_CAPS = {
     "pr-evidence-2080ti": {"admission": 3600.0, "screen": 28800.0},
     "discussion-2080ti": {"pilot": 10800.0, "decision": 46800.0},
     NATIVE_CAMPAIGN: {"admission": 300.0, "calibration": 6700.0, "decision": 52400.0},
+    "discussion-rental": {"admission": 900.0, "decision": 21600.0},
 }
 CAPS = CAMPAIGN_CAPS["pr-evidence-2080ti"]
 GIB = 1024**3
@@ -442,7 +447,7 @@ def run_gpu_job(
     python, model = python.absolute(), model.absolute()
     caps = CAMPAIGN_CAPS.get(campaign.name, {})
     discussion = campaign.name == "discussion-2080ti"
-    native = campaign.name == NATIVE_CAMPAIGN
+    native = campaign.name in AGENT_CAMPAIGNS
     if discussion and arm in DEPRECATED_DISCUSSION_ARMS:
         raise ValueError(f"deprecated discussion arm {arm}")
     if native and (
@@ -553,7 +558,7 @@ def run_gpu_job(
         (
             root
             / "benchmarks/pr-evidence"
-            / ("native-environment.json" if native else "2080ti-environment.json")
+            / AGENT_CAMPAIGNS.get(campaign.name, "2080ti-environment.json")
         ).read_text()
     )
     if (

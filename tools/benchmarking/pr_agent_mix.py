@@ -59,6 +59,11 @@ ARMS: dict[str, dict[str, Any]] = {
     "cand-gpu-arc": {"policy": "AdvisedGpuARC", "information": "candidate"},
     "auto300old-lru": {"policy": "AutoHold300OldLRU", "information": "none"},
     "auto300old-arc": {"policy": "AutoHold300OldARC", "information": "none"},
+    "oracle-gpu-priority-lru": {
+        "policy": "AdvisedGpuPriorityLRU",
+        "information": "oracle",
+    },
+    "oracle-gpu-age-lru": {"policy": "AdvisedGpuAgeLRU", "information": "oracle"},
 }
 if tuple(ARMS) != DISCUSSION_ARMS:
     raise RuntimeError("discussion arm tables differ")
