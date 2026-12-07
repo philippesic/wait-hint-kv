@@ -492,6 +492,14 @@ Philip, 2026-12-06: rent on vast.ai, soft $1 cap, free rein. Campaign `discussio
   resource stops from host swap, or spend above $1.50.
 - Cost: 16 cells at about 0.3 h plus about 1 h setup, about $0.85 at $0.136/h.
 
+- Run notes (2026-12-07): rental instance 64534396 ($0.161/h with storage). Setup
+  downloaded 14.8 GB at $0.0326/GB ($0.48, bandwidth pricing not checked before renting).
+  The standalone uv Python 3.12.3 lacks `os.memfd_create`/`os.pidfd_open`; both venvs now
+  use the container's system Python 3.12.3. Admission attempts: a1 refused (cap), a2
+  killed by SSH hangup (reconciled, charged 660 s), a3 orchestrator crash after a
+  complete client (reconciled, 73 s), a4 clean: byte identity, same boundary, 55,296 GPU
+  KV tokens. Block 1 (seeds 33003, 33001) started 00:16 PT; projected total about $1.35.
+
 ### Audit: every mechanism and its proof
 | Mechanism | Workload trigger | Proof (counter or check) |
 |---|---|---|
