@@ -14,6 +14,7 @@ different implementation and do not qualify this code. See the [result profile](
 - **negative** — [Eight more seeds per model kept the recency wait hint: promote-hold gained on Gemma but not on Qwen](results/promote-hold-settle/result.md)
 - **supported** — [In the full pressure campaign the reachable-hold wait hint beat native CPU offload and LMCache on both models](results/reachable-hold-campaign/result.md)
 - **supported** — [Reachable-hold replaced the recency wait hint after passing the pre-fixed rule on both models](results/reachable-hold-decide/result.md)
+- **negative** — [Hold ranking barely mattered on vLLM's CPU offload tier: remaining time to return, a fixed priority and oldest-first stayed within 0.4 points](results/rental-hold-ranking/result.md)
 
 ## Earlier research
 

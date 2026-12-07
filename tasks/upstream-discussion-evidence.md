@@ -500,6 +500,17 @@ Philip, 2026-12-06: rent on vast.ai, soft $1 cap, free rein. Campaign `discussio
   complete client (reconciled, 73 s), a4 clean: byte identity, same boundary, 55,296 GPU
   KV tokens. Block 1 (seeds 33003, 33001) started 00:16 PT; projected total about $1.35.
 
+### Ranking test result (2026-12-07): stopped at the early gate
+[Result](../results/rental-hold-ranking/result.md): seeds 33003 and 33001 at 2 GiB,
+remaining/priority/oldest 15.48/15.48/15.33% and 9.81/10.05/10.21%; every difference
+under 1 point, so seeds 33002, 33004, 33005 were not run. Rental destroyed 02:10 PT;
+total spend $0.88 ($0.48 bandwidth). Raw evidence: `artifacts/runs/discussion-rental-evidence/
+rental-evidence.tgz` (165 MB, all 10 job directories), kept until the upstream follow-up
+replies are posted, then delete. The extracted tree was deleted after the compact
+evidence was committed.
+Next: Philip decides whether to post a correction on #69888 and a reply to hyeongyun0916
+on #52113 (our CPU-tier data agrees with theirs; the `expected_return_s` ask is withdrawn).
+
 ### Audit: every mechanism and its proof
 | Mechanism | Workload trigger | Proof (counter or check) |
 |---|---|---|

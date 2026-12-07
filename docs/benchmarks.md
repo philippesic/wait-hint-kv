@@ -680,7 +680,8 @@ candidate on the bases that pass.
   priority; `oracle-gpu-age-lru` (`AdvisedGpuAgeLRU`) evicts the oldest finish first, like
   upstream's single retained class under LRU. The candidate sends one median per wait
   type, so its CPU holds (long waits only) all carry 135 s and its expected-return
-  ranking reduces to keep-oldest until overdue.
+  ranking reduces to keep-oldest until overdue. With exact return times the three
+  rankings stayed within 0.4 points at 2 GiB ([result](../results/rental-hold-ranking/result.md)).
 - Campaign `discussion-rental` runs the same agent-mix jobs on a rented 2080 Ti
   (caps: admission 1,800 s, decision 21,600 s) with its host recorded in
   `benchmarks/pr-evidence/rental-environment.json`; never pool it with native runs.
