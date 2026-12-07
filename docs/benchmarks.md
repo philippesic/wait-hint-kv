@@ -682,7 +682,7 @@ candidate on the bases that pass.
   type, so its CPU holds (long waits only) all carry 135 s and its expected-return
   ranking reduces to keep-oldest until overdue.
 - Campaign `discussion-rental` runs the same agent-mix jobs on a rented 2080 Ti
-  (caps: admission 900 s, decision 21,600 s) with its host recorded in
+  (caps: admission 1,800 s, decision 21,600 s) with its host recorded in
   `benchmarks/pr-evidence/rental-environment.json`; never pool it with native runs.
 - `pr-agent-report --metrics DIR --out FILE` summarizes each cell (token-weighted
   recompute for opt-in returns overall, per wait type and long-wait halves; non-hinting
