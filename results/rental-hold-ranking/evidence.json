@@ -1,0 +1,350 @@
+{
+ "schema": "rental-hold-ranking-evidence-v1",
+ "question": "On vLLM's CPU offload tier, does the order in which held agent sessions lose protection change recompute, and does a per-hold remaining time to return beat a priority fixed from the wait or oldest-first eviction?",
+ "preregistration": "tasks/upstream-discussion-evidence.md at b4ebeacd (2026-12-06, before data): 2 GiB, long mix, seeds 33001-33005; decision bars mean >=2 points with >=4/5 seeds; early gate after seeds 33003 and 33001 stops if every difference is under 1 point on both seeds.",
+ "platform": {
+  "host": "vast.ai instance 64534396, RTX 2080 Ti 11 GB, driver 595.112.07, Ubuntu 24.04 container, host vm.swappiness 60 (read-only)",
+  "model": "Qwen2.5-7B-Instruct-AWQ b25037543e9394b818fdfca67ab2a00ecc7dd641 (weights byte-identical to the native host)",
+  "vllm": "0.34.0rc1.dev465+ge9281bd93 with gemma-turing-main, pr-mapped-host-pointer and pr-post-response patches, system CPython 3.12.3",
+  "gpu_kv_tokens": 55296,
+  "pool_mib": 2048,
+  "max_running": 6,
+  "executed_source": "9d1b4513 (ranking code from b4ebeacd)",
+  "runtime_packages_match_freeze": true
+ },
+ "admission": {
+  "attempts": [
+   {
+    "job": "rq7-admission-a1",
+    "status": "failed",
+    "detail": "server exited 1",
+    "gpu_seconds": 131.4
+   },
+   {
+    "job": "rq7-admission-a2",
+    "status": "interrupted",
+    "detail": "orchestrator killed by SSH session hangup about 70 s after start; orphaned server stopped by the agent about 11 min later; reconciled by hand and charged at the 660 s ceiling",
+    "gpu_seconds": 660.0
+   },
+   {
+    "job": "rq7-admission-a3",
+    "status": "failed",
+    "detail": "client exited 0 with a complete admission report, then the orchestrator crashed stopping the server (standalone Python without os.pidfd_open); orphan stopped by the agent; reconciled by hand at the last resource sample",
+    "gpu_seconds": 73.4
+   },
+   {
+    "job": "rq7-admission-a4",
+    "status": "client_complete",
+    "detail": "client exited 0",
+    "gpu_seconds": 76.4
+   }
+  ],
+  "verified": "rq7-admission-a4: admitted, byte_identity, same_boundary, both token identities true"
+ },
+ "arms": {
+  "oracle-gpu-lru": "remaining time to expected return (age once overdue)",
+  "oracle-gpu-priority-lru": "priority fixed from the expected wait at advice time",
+  "oracle-gpu-age-lru": "oldest finish loses protection first"
+ },
+ "information": "oracle (exact wait per hold); all other hold rules identical",
+ "gate": {
+  "seeds": [
+   33003,
+   33001
+  ],
+  "differences_points": {
+   "33003": {
+    "priority_minus_remaining": 0.0,
+    "age_minus_remaining": -0.15
+   },
+   "33001": {
+    "priority_minus_remaining": 0.24,
+    "age_minus_remaining": 0.4
+   }
+  },
+  "result": "stop: every difference under 1 point on both seeds; seeds 33002, 33004, 33005 not run"
+ },
+ "cost_usd": {
+  "total": 0.88,
+  "bandwidth_download": 0.48,
+  "gpu_and_storage_through_destroy": "about 0.40"
+ },
+ "cells": [
+  {
+   "job": "r-p2048-oracle-gpu-age-lru-s33001-a1",
+   "arm": "oracle-gpu-age-lru",
+   "seed": 33001,
+   "status": "client_complete",
+   "gpu_seconds": 1081.4,
+   "opt_in": {
+    "requests": 43,
+    "eligible_tokens": 318400,
+    "recomputed_tokens": 32512,
+    "cpu_reused_tokens": 2240,
+    "recompute_pct": 10.21
+   },
+   "long_recompute_pct": 22.08,
+   "non_hinting_recompute_pct": 9.07,
+   "queue_share_of_ttft": 0.002,
+   "failures": {
+    "captures": 0,
+    "one_shots": 0,
+    "sessions": 0,
+    "store": 0,
+    "store_refusals": 0,
+    "transfer_jobs": 0
+   },
+   "advice": {
+    "accepted": 70
+   },
+   "material_interference": false,
+   "policy_outcomes": {
+    "finish_planned": 66,
+    "advice_return": 43,
+    "gpu_covered": 93,
+    "hold_displaced": 53,
+    "partial_hold": 46,
+    "readmitted": 51,
+    "hold_yield": 0,
+    "lost_protection_evictions": 476,
+    "arrived_held": 14,
+    "arrived_unheld": 37,
+    "done_released": 7,
+    "ephemeral_released": 20,
+    "demoted_evictions": 1328,
+    "shared_kept_chunks": 864
+   },
+   "schedule_sha256": "41e260e02186b6f110648ce0fac7ed6e1bd24bf5d1b9910c87ca7cd1481f3e63"
+  },
+  {
+   "job": "r-p2048-oracle-gpu-age-lru-s33003-a1",
+   "arm": "oracle-gpu-age-lru",
+   "seed": 33003,
+   "status": "client_complete",
+   "gpu_seconds": 921.8,
+   "opt_in": {
+    "requests": 49,
+    "eligible_tokens": 340736,
+    "recomputed_tokens": 52224,
+    "cpu_reused_tokens": 8128,
+    "recompute_pct": 15.33
+   },
+   "long_recompute_pct": 32.65,
+   "non_hinting_recompute_pct": 0.0,
+   "queue_share_of_ttft": 0.104,
+   "failures": {
+    "captures": 0,
+    "one_shots": 0,
+    "sessions": 0,
+    "store": 0,
+    "store_refusals": 0,
+    "transfer_jobs": 0
+   },
+   "advice": {
+    "accepted": 76
+   },
+   "material_interference": false,
+   "policy_outcomes": {
+    "finish_planned": 70,
+    "advice_return": 49,
+    "gpu_covered": 101,
+    "hold_displaced": 93,
+    "partial_hold": 54,
+    "readmitted": 92,
+    "hold_yield": 0,
+    "lost_protection_evictions": 824,
+    "arrived_held": 17,
+    "arrived_unheld": 39,
+    "done_released": 7,
+    "ephemeral_released": 20,
+    "demoted_evictions": 1628,
+    "shared_kept_chunks": 864
+   },
+   "schedule_sha256": "22b30db2d3bc59864e86b06d72d33811fc6c707063787c60dc8cf9cad8165276"
+  },
+  {
+   "job": "r-p2048-oracle-gpu-lru-s33001-a1",
+   "arm": "oracle-gpu-lru",
+   "seed": 33001,
+   "status": "client_complete",
+   "gpu_seconds": 1062.4,
+   "opt_in": {
+    "requests": 43,
+    "eligible_tokens": 318400,
+    "recomputed_tokens": 31232,
+    "cpu_reused_tokens": 10816,
+    "recompute_pct": 9.81
+   },
+   "long_recompute_pct": 21.21,
+   "non_hinting_recompute_pct": 9.07,
+   "queue_share_of_ttft": 0.045,
+   "failures": {
+    "captures": 0,
+    "one_shots": 0,
+    "sessions": 0,
+    "store": 0,
+    "store_refusals": 0,
+    "transfer_jobs": 0
+   },
+   "advice": {
+    "accepted": 70
+   },
+   "material_interference": false,
+   "policy_outcomes": {
+    "finish_planned": 66,
+    "advice_return": 43,
+    "gpu_covered": 93,
+    "hold_displaced": 27,
+    "partial_hold": 35,
+    "readmitted": 26,
+    "hold_yield": 0,
+    "lost_protection_evictions": 393,
+    "arrived_held": 15,
+    "arrived_unheld": 36,
+    "done_released": 7,
+    "ephemeral_released": 20,
+    "demoted_evictions": 1328,
+    "shared_kept_chunks": 864
+   },
+   "schedule_sha256": "41e260e02186b6f110648ce0fac7ed6e1bd24bf5d1b9910c87ca7cd1481f3e63"
+  },
+  {
+   "job": "r-p2048-oracle-gpu-lru-s33003-a1",
+   "arm": "oracle-gpu-lru",
+   "seed": 33003,
+   "status": "client_complete",
+   "gpu_seconds": 922.4,
+   "opt_in": {
+    "requests": 49,
+    "eligible_tokens": 340736,
+    "recomputed_tokens": 52736,
+    "cpu_reused_tokens": 4480,
+    "recompute_pct": 15.48
+   },
+   "long_recompute_pct": 32.97,
+   "non_hinting_recompute_pct": 0.0,
+   "queue_share_of_ttft": 0.085,
+   "failures": {
+    "captures": 0,
+    "one_shots": 0,
+    "sessions": 0,
+    "store": 0,
+    "store_refusals": 0,
+    "transfer_jobs": 0
+   },
+   "advice": {
+    "accepted": 76
+   },
+   "material_interference": false,
+   "policy_outcomes": {
+    "finish_planned": 70,
+    "advice_return": 49,
+    "gpu_covered": 101,
+    "hold_displaced": 55,
+    "partial_hold": 50,
+    "readmitted": 55,
+    "hold_yield": 0,
+    "lost_protection_evictions": 749,
+    "arrived_held": 18,
+    "arrived_unheld": 38,
+    "done_released": 7,
+    "ephemeral_released": 20,
+    "demoted_evictions": 1628,
+    "shared_kept_chunks": 864
+   },
+   "schedule_sha256": "22b30db2d3bc59864e86b06d72d33811fc6c707063787c60dc8cf9cad8165276"
+  },
+  {
+   "job": "r-p2048-oracle-gpu-priority-lru-s33001-a1",
+   "arm": "oracle-gpu-priority-lru",
+   "seed": 33001,
+   "status": "client_complete",
+   "gpu_seconds": 1065.4,
+   "opt_in": {
+    "requests": 43,
+    "eligible_tokens": 318400,
+    "recomputed_tokens": 32000,
+    "cpu_reused_tokens": 10048,
+    "recompute_pct": 10.05
+   },
+   "long_recompute_pct": 21.73,
+   "non_hinting_recompute_pct": 7.62,
+   "queue_share_of_ttft": 0.039,
+   "failures": {
+    "captures": 0,
+    "one_shots": 0,
+    "sessions": 0,
+    "store": 0,
+    "store_refusals": 0,
+    "transfer_jobs": 0
+   },
+   "advice": {
+    "accepted": 70
+   },
+   "material_interference": false,
+   "policy_outcomes": {
+    "finish_planned": 66,
+    "advice_return": 43,
+    "gpu_covered": 93,
+    "hold_displaced": 40,
+    "partial_hold": 47,
+    "readmitted": 39,
+    "hold_yield": 0,
+    "lost_protection_evictions": 416,
+    "arrived_held": 15,
+    "arrived_unheld": 36,
+    "done_released": 7,
+    "ephemeral_released": 20,
+    "demoted_evictions": 1328,
+    "shared_kept_chunks": 864
+   },
+   "schedule_sha256": "41e260e02186b6f110648ce0fac7ed6e1bd24bf5d1b9910c87ca7cd1481f3e63"
+  },
+  {
+   "job": "r-p2048-oracle-gpu-priority-lru-s33003-a1",
+   "arm": "oracle-gpu-priority-lru",
+   "seed": 33003,
+   "status": "client_complete",
+   "gpu_seconds": 921.6,
+   "opt_in": {
+    "requests": 49,
+    "eligible_tokens": 340736,
+    "recomputed_tokens": 52736,
+    "cpu_reused_tokens": 4480,
+    "recompute_pct": 15.48
+   },
+   "long_recompute_pct": 32.97,
+   "non_hinting_recompute_pct": 0.0,
+   "queue_share_of_ttft": 0.084,
+   "failures": {
+    "captures": 0,
+    "one_shots": 0,
+    "sessions": 0,
+    "store": 0,
+    "store_refusals": 0,
+    "transfer_jobs": 0
+   },
+   "advice": {
+    "accepted": 76
+   },
+   "material_interference": false,
+   "policy_outcomes": {
+    "finish_planned": 70,
+    "advice_return": 49,
+    "gpu_covered": 101,
+    "hold_displaced": 73,
+    "partial_hold": 51,
+    "readmitted": 73,
+    "hold_yield": 0,
+    "lost_protection_evictions": 783,
+    "arrived_held": 18,
+    "arrived_unheld": 38,
+    "done_released": 7,
+    "ephemeral_released": 20,
+    "demoted_evictions": 1628,
+    "shared_kept_chunks": 864
+   },
+   "schedule_sha256": "22b30db2d3bc59864e86b06d72d33811fc6c707063787c60dc8cf9cad8165276"
+  }
+ ]
+}
