@@ -461,6 +461,11 @@ short-lived processes that were not ours and had exited; 36 cores. Settings rest
   for a separate field on the GPU tier and asks us to run the same comparison on ours.
   Branch: moreh-dev/vllm:kv-retain-return-time. Priority contract is now #59714.
 
+- 2026-12-08: Philip has not yet posted the #69888 correction or the #52113 reply (drafts
+  in the session). #69888: evan7ang merged work item 3 (#70251) and opened #72608
+  (`lease_id` falls back to `ReqContext.session_id`). #71189 still in CI, not merged.
+  No reply to the `expected_return_s` ask; #68079 quiet.
+
 ### Ranking test on a rented 2080 Ti (pre-registered 2026-12-06, before data)
 Philip, 2026-12-06: rent on vast.ai, soft $1 cap, free rein. Campaign `discussion-rental`.
 - Question: on the CPU tier, does the order in which held sessions lose protection
